@@ -1,0 +1,11 @@
+{
+  "name": "pip-und-pop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ein originaler 2D-Run-and-Gun im Vintage-Cartoon-Stil.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

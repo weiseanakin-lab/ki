@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171321">
+    <title>Pip &amp; Pop — Die verrückte Kirmes</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game" width="1280" height="720" aria-label="Pip und Pop Spielbildschirm"></canvas>
+      <div id="overlay">
+        <section id="screen-menu" class="screen menu-screen">
+          <div class="title-card">
+            <p class="kicker">Ein originaler Vintage-Cartoon-Run-and-Gun</p>
+            <h1>PIP <span>&amp;</span> POP</h1>
+            <h2>Die verrückte Kirmes</h2>
+            <p class="intro">Zwei Helden. Fünf verrückte Auftritte. Ein Uhrwerk-Theater voller Trouble.</p>
+            <div class="menu-buttons">
+              <button id="button-new" class="primary">Neues Spiel</button>
+              <button id="button-continue">Fortsetzen</button>
+              <button id="button-map">Weltkarte</button>
+              <button id="button-loadout">Ausrüstung</button>
+              <button id="button-settings">Einstellungen</button>
+              <button id="button-help">Steuerung</button>
+            </div>
+            <p class="tiny">Tastatur empfohlen · lokaler Koop mit zweitem Spieler</p>
+          </div>
+        </section>
+
+        <section id="screen-map" class="screen panel-screen hidden">
+          <header class="panel-header">
+            <button class="icon-button" data-go="menu" aria-label="Zurück zum Hauptmenü">←</button>
+            <div>
+              <p class="kicker">Glimmer Grove &amp; Nebelinsel</p>
+              <h2>Weltkarte</h2>
+            </div>
+            <div id="map-coins" class="coin-badge">● 0</div>
+          </header>
+          <div id="map-path" class="map-path" aria-label="Levelauswahl"></div>
+          <footer class="panel-footer map-footer">
+            <label class="toggle-label"><input id="map-coop" type="checkbox"> Lokaler Koop</label>
+            <label class="select-label">Schwierigkeit
+              <select id="map-difficulty">
+                <option value="easy">Einfach</option>
+                <option value="normal">Normal</option>
+                <option value="hard">Schwer</option>
+              </select>
+            </label>
+            <button id="button-map-loadout">Ausrüstung</button>
+          </footer>
+        </section>
+
+        <section id="screen-loadout" class="screen panel-screen hidden">
+          <header class="panel-header">
+            <button class="icon-button" data-go="map" aria-label="Zurück zur Weltkarte">←</button>
+            <div>
+              <p class="kicker">Waffe wählen, Super aufladen</p>
+              <h2>Ausrüstung</h2>
+            </div>
+            <div class="coin-badge">● <span id="loadout-coins">0</span></div>
+          </header>
+          <div class="loadout-layout">
+            <div id="loadout-list" class="loadout-list"></div>
+            <aside id="loadout-detail" class="loadout-detail"></aside>
+          </div>
+          <footer class="panel-footer">
+            <p>Wechsle im Spiel mit <kbd>Q</kbd> (Pip) oder <kbd>N</kbd> (Pop).</p>
+            <button id="button-loadout-back" class="primary">Fertig</button>
+          </footer>
+        </section>
+
+        <section id="screen-settings" class="screen panel-screen hidden">
+          <header class="panel-header">
+            <button class="icon-button" data-go="menu" aria-label="Zurück zum Hauptmenü">←</button>
+            <div>
+              <p class="kicker">Dein Auftritt, deine Regeln</p>
+              <h2>Einstellungen</h2>
+            </div>
+          </header>
+          <div class="settings-grid">
+            <div class="setting-block">
+              <h3>Schwierigkeit</h3>
+              <div id="difficulty-buttons" class="segmented">
+                <button data-difficulty="easy">Einfach</button>
+                <button data-difficulty="normal">Normal</button>
+                <button data-difficulty="hard">Schwer</button>
+              </div>
+              <p id="difficulty-description"></p>
+            </div>
+            <div class="setting-block">
+              <h3>Spieloptionen</h3>
+              <label class="toggle-label"><input id="settings-coop" type="checkbox"> Lokaler Zwei-Spieler-Koop</label>
+              <label class="toggle-label"><input id="settings-muted" type="checkbox"> Musik und Sounds stummschalten</label>
+            </div>
+            <div class="setting-block danger-zone">
+              <h3>Speicherstand</h3>
+              <p>Setze Weltkarte, Waffen und Münzen zurück.</p>
+              <button id="button-reset" class="danger">Fortschritt löschen</button>
+            </div>
+          </div>
+          <footer class="panel-footer">
+            <p>Der Fortschritt wird lokal in diesem Browser gespeichert.</p>
+            <button class="primary" data-go="menu">Fertig</button>
+          </footer>
+        </section>
+
+        <section id="screen-help" class="screen panel-screen hidden">
+          <header class="panel-header">
+            <button class="icon-button" data-go="menu" aria-label="Zurück zum Hauptmenü">←</button>
+            <div>
+              <p class="kicker">Kurz geprobt, lange gelacht</p>
+              <h2>Steuerung &amp; Tricks</h2>
+            </div>
+          </header>
+          <div class="help-grid">
+            <div>
+              <h3>Pip · Spieler 1</h3>
+              <dl class="controls-list">
+                <div><dt>A / D</dt><dd>Laufen</dd></div>
+                <div><dt>W / S</dt><dd>Zielen / Ducken</dd></div>
+                <div><dt>Leertaste</dt><dd>Springen, später Doppelsprung</dd></div>
+                <div><dt>F</dt><dd>Schießen</dd></div>
+                <div><dt>G</dt><dd>Ausweichen</dd></div>
+                <div><dt>H in der Luft</dt><dd>pinkfarbene Objekte parieren</dd></div>
+                <div><dt>R</dt><dd>Superangriff bei vollem Balken</dd></div>
+                <div><dt>Q</dt><dd>Waffe wechseln</dd></div>
+              </dl>
+            </div>
+            <div>
+              <h3>Pop · Spieler 2</h3>
+              <dl class="controls-list">
+                <div><dt>Pfeiltasten</dt><dd>Laufen und zielen</dd></div>
+                <div><dt>Rechte Shift</dt><dd>Springen</dd></div>
+                <div><dt>/</dt><dd>Schießen</dd></div>
+                <div><dt>.</dt><dd>Ausweichen</dd></div>
+                <div><dt>, in der Luft</dt><dd>Parieren</dd></div>
+                <div><dt>M / N</dt><dd>Super / Waffe</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="tip-strip"><strong>Parier-Trick:</strong> Springe, drücke in der Luft Parieren und schlage pinkfarbene Projektile zurück. So lädst du deinen Superangriff auf.</div>
+          <footer class="panel-footer"><p>Escape pausiert den Auftritt.</p><button class="primary" data-go="menu">Verstanden</button></footer>
+        </section>
+
+        <section id="screen-pause" class="screen centered-screen hidden">
+          <div class="dialog-card">
+            <p class="kicker">Pause im Vorhang</p>
+            <h2>Auftritt unterbrochen</h2>
+            <button id="button-resume" class="primary">Weiterspielen</button>
+            <button id="button-restart">Level neu starten</button>
+            <button id="button-pause-map">Weltkarte</button>
+            <button data-go="menu">Hauptmenü</button>
+          </div>
+        </section>
+
+        <section id="screen-result" class="screen centered-screen hidden">
+          <div class="dialog-card result-card">
+            <p id="result-kicker" class="kicker">Applaus!</p>
+            <h2 id="result-title">Level geschafft</h2>
+            <p id="result-text"></p>
+            <div id="result-reward" class="reward-box"></div>
+            <button id="button-next" class="primary">Nächstes Level</button>
+            <button id="button-result-retry">Nochmal spielen</button>
+            <button id="button-result-map">Weltkarte</button>
+          </div>
+        </section>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
